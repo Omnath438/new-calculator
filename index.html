@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tally — Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <main class="machine" aria-label="Calculator">
+
+    <!-- Paper tape: running history of calculations -->
+    <section class="tape" id="tape" aria-label="Calculation history" aria-live="off">
+      <div class="tape-inner" id="tapeInner">
+        <p class="tape-empty">Tally keeps a running tape of every line you calculate.</p>
+      </div>
+    </section>
+
+    <div class="tape-tear" aria-hidden="true">
+      <svg viewBox="0 0 400 12" preserveAspectRatio="none"><path d="M0,0 L400,0 L400,6 Q392,12 384,6 Q376,0 368,6 Q360,12 352,6 Q344,0 336,6 Q328,12 320,6 Q312,0 304,6 Q296,12 288,6 Q280,0 272,6 Q264,12 256,6 Q248,0 240,6 Q232,12 224,6 Q216,0 208,6 Q200,12 192,6 Q184,0 176,6 Q168,12 160,6 Q152,0 144,6 Q136,12 128,6 Q120,0 112,6 Q104,12 96,6 Q88,0 80,6 Q72,12 64,6 Q56,0 48,6 Q40,12 32,6 Q24,0 16,6 Q8,12 0,6 Z"/></svg>
+    </div>
+
+    <!-- Live display -->
+    <section class="display" id="displayWrap">
+      <div class="display-row">
+        <span class="display-expr" id="exprLine">&nbsp;</span>
+      </div>
+      <div class="display-row">
+        <span class="display-value" id="resultLine">0</span>
+      </div>
+      <p class="display-error" id="errorLine" role="alert"></p>
+    </section>
+
+    <!-- Keypad -->
+    <section class="keypad" aria-label="Calculator keys">
+
+      <button class="key key-func" data-action="clear">AC</button>
+      <button class="key key-func" data-action="backspace">⌫</button>
+      <button class="key key-func" data-action="percent">%</button>
+      <button class="key key-op" data-value="/">÷</button>
+
+      <button class="key key-num" data-value="7">7</button>
+      <button class="key key-num" data-value="8">8</button>
+      <button class="key key-num" data-value="9">9</button>
+      <button class="key key-op" data-value="*">×</button>
+
+      <button class="key key-num" data-value="4">4</button>
+      <button class="key key-num" data-value="5">5</button>
+      <button class="key key-num" data-value="6">6</button>
+      <button class="key key-op" data-value="-">−</button>
+
+      <button class="key key-num" data-value="1">1</button>
+      <button class="key key-num" data-value="2">2</button>
+      <button class="key key-num" data-value="3">3</button>
+      <button class="key key-op" data-value="+">+</button>
+
+      <button class="key key-func" data-value="(">(</button>
+      <button class="key key-num" data-value="0">0</button>
+      <button class="key key-num" data-value=".">.</button>
+      <button class="key key-op" data-value=")">)</button>
+
+      <button class="key key-equals" data-action="equals">=</button>
+
+    </section>
+
+    <p class="hint">Keyboard works too — numbers, + − × ÷, Enter, Backspace, Esc.</p>
+
+  </main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
